@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#262e57">
+<meta name="description" content="">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blocks">
+<title>Blocks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<script>if (navigator.standalone === true) document.documentElement.classList.add('pwa');   // before the first paint: see kit/shell.js</script>
+<link rel="icon" href="icons/favicon-64.png" sizes="64x64">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="kit/ui.css">
+<style>
+  /* the game's colours and its own screens; the shell's rules are in kit/ui.css */
+  :root { --bg: #1b2145; --cta: #ffd23f; --accent: #5b8bff; }
+  #home h1 { margin: 9vh 0 0; font-size: clamp(44px, 16vw, 104px); font-weight: 900; letter-spacing: -.02em; color: #fff;
+    text-shadow: 0 .06em 0 #3b56c9, 0 .14em .3em rgba(5, 8, 30, .5); }
+  #home .row { margin-top: 14px; }
+  #home .cta { margin: auto; translate: 0 -4vh; }
+  .hud #score { margin: 0 auto; min-width: 3ch; justify-content: center; font-size: 22px; height: 44px; }
+  #over .big { font-size: 64px; font-weight: 900; line-height: 1; margin-top: 4px; }
+  #over.rec .big { color: #c98a00; }
+  #over .crown { font-size: 34px; color: #e0a100; display: none; }
+  #over.rec .crown { display: block; animation: blocks-crown .7s cubic-bezier(.2, 1.6, .4, 1) .2s both; }
+  @keyframes blocks-crown { from { transform: translateY(14px) scale(.3); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="hud" id="hud" hidden>
+  <button class="ib solid" id="btnPause" data-t-aria="kit.pause"><svg><use href="#i-pause"/></svg></button>
+  <span class="pill num" id="score">0</span>
+  <span class="pill num" data-t-aria="a11y.best"><svg><use href="#i-trophy"/></svg><span id="hudBest">0</span></span>
+</div>
+
+<main id="home" class="screen" hidden>
+  <div class="bar">
+    <span><a class="ib solid" id="btnHub" href="../" data-t-aria="hub" hidden><svg><use href="#i-back"/></svg></a></span>
+    <span class="tools">
+      <button class="ib solid upd" id="btnUpdate" data-t-aria="kit.update" hidden><svg><use href="#i-update"/></svg></button>
+      <button class="ib solid" id="btnLang" data-t-aria="lang.title"><svg><use href="#i-globe"/></svg></button>
+      <button class="ib solid" id="btnSet" data-t-aria="kit.settings"><svg><use href="#i-gear"/></svg></button>
+    </span>
+  </div>
+  <h1 data-t="app.name">Blocks</h1>
+  <div class="row">
+    <span class="pill num" data-t-aria="a11y.best"><svg><use href="#i-trophy"/></svg><span id="bestN">0</span></span>
+  </div>
+  <button class="cta" id="btnPlay" data-t-aria="kit.play"><svg><use href="#i-play"/></svg></button>
+</main>
+
+<section id="pause" class="screen tint" hidden>
+  <div class="card" role="dialog" aria-modal="true">
+    <button class="cta" id="btnResume" data-t-aria="kit.resume"><svg><use href="#i-play"/></svg></button>
+    <div class="acts">
+      <button class="ob" id="btnHome" data-t-aria="kit.home"><svg><use href="#i-home"/></svg></button>
+      <button class="ob" id="btnAgain" data-t-aria="kit.startOver"><svg><use href="#i-again"/></svg></button>
+      <button class="ob" id="btnPauseSet" data-t-aria="kit.settings"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="over" class="screen tint" hidden>
+  <div class="card" role="dialog" aria-modal="true">
+    <svg class="crown"><use href="#i-trophy"/></svg>
+    <div class="big num" id="overScore">0</div>
+    <div class="row">
+      <span class="chip num" data-t-aria="a11y.best"><svg><use href="#i-trophy"/></svg><span id="overBest">0</span></span>
+    </div>
+    <button class="cta" id="btnOverAgain" data-t-aria="kit.startOver"><svg><use href="#i-again"/></svg></button>
+    <div class="acts">
+      <button class="ob" id="btnOverHome" data-t-aria="kit.home"><svg><use href="#i-home"/></svg></button>
+    </div>
+  </div>
+</section>
+<script type="module" src="client.js"></script>
+</body>
+</html>
