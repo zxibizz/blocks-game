@@ -5,6 +5,7 @@
 // its shadow shows where it would land (the nearest free place, within most of a cell). Let go there, it is placed;
 // anywhere else it flies back. The run is saved after every move and goes on after the page is closed.
 import { IN_HUB } from './lang.js';   // first: it puts the words into the page
+import { initNav, toHub } from './hubnav.js';
 import { VERSION } from './version.js';
 import { t } from './kit/i18n.js';
 import { initShell, makeCanvas, loop, view as win } from './kit/shell.js';
@@ -189,6 +190,9 @@ const langs = langSheet({ beforeReload: () => { saveProgress(); if (mode !== 'ho
 const sets = settingsSheet(settings, { save: saveSettings, preview: sfx.tap });
 on('btnLang', () => langs.open());
 $('btnHub').hidden = !IN_HUB;   // a button back to the hub when opened inside it
+$('btnHub').addEventListener('click', (e) => { e.preventDefault(); toHub(); });
+// the phone's "back": in a run — the pause, on the home screen — out to the hub (hubnav.js)
+initNav({ inside: () => mode !== 'home', back: () => pause() });
 on('btnSet', () => sets.open());
 on('btnPauseSet', () => sets.open());
 document.addEventListener('visibilitychange', () => {
